@@ -1,6 +1,6 @@
 {
   "name": "react-native-fitness-geolocation",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Production-grade React Native fitness GPS — background tracking, geofencing, schedules, HTTP sync, native SQLite. MIT alternative to Transistorsoft.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
