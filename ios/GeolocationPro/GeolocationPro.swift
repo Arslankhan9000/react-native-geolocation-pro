@@ -19,6 +19,10 @@ class GeolocationPro: RCTEventEmitter, LocationEngineDelegate, MotionEngineDeleg
 
   override static func requiresMainQueueSetup() -> Bool { true }
 
+  override var methodQueue: DispatchQueue! {
+    return DispatchQueue.main
+  }
+
   override func supportedEvents() -> [String]! {
     ["watchPosition", "authorizationChange", "foregroundSync",
      "motionActivity", "motionSteps", "autoPause", "autoResume",
