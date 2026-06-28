@@ -69,18 +69,6 @@ final class LocationEngine: NSObject {
   private var heartbeatTimer: Timer?
   private var scheduleRecords: [String] = []
   
-  // Live Activity Manager (iOS 16.1+)
-  private var liveActivityManager: LiveActivityManager? {
-    if #available(iOS 16.1, *) {
-      return LiveActivityManager.shared
-    }
-    return nil
-  }
-  
-  // Track session details for Live Activity
-  private var currentActivityType: String = "running"
-  private var sessionStartTime: Date?
-
   // Watch state
   private var isWatching = false
   private var mode: TrackingMode = .fitness
@@ -608,42 +596,6 @@ final class LocationEngine: NSObject {
 
     // Update cumulative distance
     cumulativeDistance = latest.cumulativeDistance
-    
-    // Update Live Activity with current workout data (if session active)
-    // Issue #3 fix: Task is wrapped in do/catch so ActivityKit errors are logged
-    // and never silently dropped. Circuit breaker inside LiveActivityManager prevents
-    // battery drain from repeated failures.
-    if currentSessionId != nil, let manager = liveActivityManager, let startTime = sessionStartTime {
-      let durationSeconds = Date().timeIntervalSince(startTime)
-      let paceFormatted = LiveActivityManager.formatPace(metersPerSecond: latest.speed)
-      let gpsStatusString = LiveActivityManager.gpsStatusFromAccuracy(latest.accuracy)
-      let distanceSnapshot = cumulativeDistance
-      let actType = currentActivityType
-      let paused = timeBasedPaused
-      
-      Task { @MainActor in
-        do {
-          try await manager.updateActivity(
-            distance: distanceSnapshot,
-            duration: durationSeconds,
-            pace: paceFormatted,
-            speed: latest.speed * 3.6, // m/s to km/h
-            calories: LiveActivityManager.estimateCalories(
-              distance: distanceSnapshot,
-              activityType: actType
-            ),
-            heartRate: nil,
-            gpsStatus: gpsStatusString,
-            isPaused: paused
-          )
-        } catch {
-          // Non-fatal: Live Activity update error caught at tick level.
-          // The circuit breaker inside LiveActivityManager handles repeated failures.
-          os_log(.error, log: OSLog(subsystem: "com.fitnessgeolocation", category: "liveactivity"),
-                 "tick_live_activity_error: %@", error.localizedDescription)
-        }
-      }
-    }
 
     // Emit event to bridge
     let eventBody: [String: Any] = [
@@ -933,15 +885,6 @@ final class LocationEngine: NSObject {
       return
     }
     stopWatchEngine()
-    dismissLiveActivitiesIfIdle()
-  }
-
-  private func dismissLiveActivitiesIfIdle() {
-    if #available(iOS 16.1, *) {
-      Task { @MainActor in
-        await LiveActivityManager.shared.dismissAllActivities(immediate: true)
-      }
-    }
   }
 
   private func persistWatchState() {
@@ -1094,30 +1037,6 @@ final class LocationEngine: NSObject {
 
     // Sync the Swift-side odometer with the C++ accumulated distance
     cumulativeDistance = trackEngine.totalDistanceM
-
-    // ── Live Activity update (native, no JS bridge crossing) ─────────────────
-    if engResult.shouldUpdateLiveActivity, engResult.accepted {
-      if #available(iOS 16.1, *) {
-        let manager = LiveActivityManager.shared
-        if manager.isActive {
-          Task { @MainActor in
-            await manager.updateActivity(
-              distance: engResult.totalDistanceM,
-              duration: engResult.elapsedS,
-              pace: engResult.paceStr,
-              speed: engResult.speedKmh,
-              calories: LiveActivityManager.estimateCalories(
-                distance: engResult.totalDistanceM,
-                activityType: currentActivityType
-              ),
-              heartRate: nil,
-              gpsStatus: LiveActivityManager.gpsStatusFromAccuracy(raw.horizontalAccuracy),
-              isPaused: isPaused
-            )
-          }
-        }
-      }
-    }
 
     // ── Swift filter path (for CLLocation-based downstream) ──────────────────
     // We keep filter.process for reject/accept signalling but use the C++ result

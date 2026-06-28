@@ -23,10 +23,10 @@ import com.facebook.react.turbomodule.core.interfaces.TurboModule;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public abstract class NativeFitnessGeolocationSpec extends ReactContextBaseJavaModule implements TurboModule {
-  public static final String NAME = "FitnessGeolocation";
+public abstract class NativeGeolocationProSpec extends ReactContextBaseJavaModule implements TurboModule {
+  public static final String NAME = "GeolocationPro";
 
-  public NativeFitnessGeolocationSpec(ReactApplicationContext reactContext) {
+  public NativeGeolocationProSpec(ReactApplicationContext reactContext) {
     super(reactContext);
   }
 
@@ -218,26 +218,6 @@ public abstract class NativeFitnessGeolocationSpec extends ReactContextBaseJavaM
   @ReactMethod
   @DoNotStrip
   public abstract void uploadLog(String url, ReadableMap query, Promise promise);
-
-  @ReactMethod
-  @DoNotStrip
-  public abstract void setLiveActivityEnabled(boolean enabled);
-
-  @ReactMethod
-  @DoNotStrip
-  public abstract void getLiveActivityEnabled(Promise promise);
-
-  @ReactMethod
-  @DoNotStrip
-  public abstract void startLiveActivity(String name, String activityType, Promise promise);
-
-  @ReactMethod
-  @DoNotStrip
-  public abstract void updateLiveActivity(double distance, double duration, String pace, double speed, double calories, String gpsStatus, boolean isPaused);
-
-  @ReactMethod
-  @DoNotStrip
-  public abstract void endLiveActivity(double distance, double duration, double calories, Promise promise);
 
   @ReactMethod
   @DoNotStrip

@@ -1,8 +1,8 @@
 # react-native-geolocation-pro
 
-Production-grade React Native GPS for **high-performance tracking apps** — background location, native SQLite persistence, motion auto-pause, geofencing, and built-in Live Activities support.
+Production-grade React Native GPS for **high-performance tracking apps** — background location, native SQLite persistence, motion auto-pause, geofencing, .
 
-Built as an open-source (MIT) alternative to Transistorsoft `react-native-background-geolocation`, tailored for delivery, logistics, navigation, and high-frequency fitness apps.
+Built as an advanced extension of Agontuk’s excellent `react-native-geolocation-service`, adding native SQLite persistence, battery-conscious background hardware orchestration, and motion detection for high-performance tracking apps.
 
 ```bash
 npm install react-native-geolocation-pro
@@ -31,7 +31,6 @@ It offers two APIs: a standard drop-in replacement for `@react-native-community/
 | `distanceFilter`, `interval`, `maximumAge` | ✅ | ✅ |
 | Motion auto-pause (`MotionEngine`) | ✅ | 🚧 scaffold |
 | `CLBackgroundActivitySession` (iOS 17+) | ✅ | — |
-| Live Activities (iOS 16+) | ✅ | — |
 
 ## Quick start
 
@@ -61,14 +60,6 @@ const watchId = Geolocation.watchPosition(
 // Stop
 Geolocation.clearWatch(watchId);
 ```
-
-## Live Activities (iOS)
-
-This package natively integrates with iOS Live Activities to display real-time tracking data on the Lock Screen and Dynamic Island!
-
-For a full guide on generating your Xcode Widget Target and connecting it to this package, please see our dedicated guides:
-- [Live Activity Quick Start](./LIVE-ACTIVITY-QUICK-START.md)
-- [Live Activity Advanced Guide](./LIVE-ACTIVITY-GUIDE.md)
 
 ## Permissions
 
@@ -160,7 +151,7 @@ See [docs/MIGRATION.md](./docs/MIGRATION.md) for options matrix and edge cases.
 | `getCurrentPosition(success, error?, options?)` | Single fix with `timeout`, `maximumAge` |
 | `watchPosition(success, error?, options?)` → `number` | Continuous updates |
 | `clearWatch(id)` | Stop one watch |
-| `stopObserving()` | Force stop all watches & Live Activities |
+| `stopObserving()` | Force stop all watches |
 | `requestAuthorization(level?)` | `'whenInUse'` \| `'always'` |
 | `getAuthorizationStatus()` | `{ status, always }` |
 | `setRNConfiguration(config)` | Global config |
@@ -188,12 +179,11 @@ See [docs/MIGRATION.md](./docs/MIGRATION.md) for options matrix and edge cases.
 |-----|-------------|
 | [docs/SETUP.md](./docs/SETUP.md) | Platform permissions |
 | [docs/MIGRATION.md](./docs/MIGRATION.md) | From community geolocation |
-| [LIVE-ACTIVITY-QUICK-START.md](./LIVE-ACTIVITY-QUICK-START.md) | Live Activities |
 
 ## Requirements
 
 - React Native ≥ 0.73
-- iOS 13+ (iOS 16+ for Live Activities)
+- iOS 13+
 - Android API 24+
 - Bare workflow or Expo dev client (native module)
 

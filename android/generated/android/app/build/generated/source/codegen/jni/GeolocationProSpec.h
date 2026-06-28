@@ -17,15 +17,15 @@
 namespace facebook::react {
 
 /**
- * JNI C++ class for module 'NativeFitnessGeolocation'
+ * JNI C++ class for module 'NativeGeolocationPro'
  */
-class JSI_EXPORT NativeFitnessGeolocationSpecJSI : public JavaTurboModule {
+class JSI_EXPORT NativeGeolocationProSpecJSI : public JavaTurboModule {
 public:
-  NativeFitnessGeolocationSpecJSI(const JavaTurboModule::InitParams &params);
+  NativeGeolocationProSpecJSI(const JavaTurboModule::InitParams &params);
 };
 
 
 JSI_EXPORT
-std::shared_ptr<TurboModule> FitnessGeolocationSpec_ModuleProvider(const std::string &moduleName, const JavaTurboModule::InitParams &params);
+std::shared_ptr<TurboModule> GeolocationProSpec_ModuleProvider(const std::string &moduleName, const JavaTurboModule::InitParams &params);
 
 } // namespace facebook::react

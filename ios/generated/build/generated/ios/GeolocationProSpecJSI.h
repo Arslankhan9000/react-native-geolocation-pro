@@ -15,9 +15,9 @@
 namespace facebook::react {
 
 
-  class JSI_EXPORT NativeFitnessGeolocationCxxSpecJSI : public TurboModule {
+  class JSI_EXPORT NativeGeolocationProCxxSpecJSI : public TurboModule {
 protected:
-  NativeFitnessGeolocationCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
+  NativeGeolocationProCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
 
 public:
   virtual void addListener(jsi::Runtime &rt, jsi::String eventName) = 0;
@@ -66,11 +66,6 @@ public:
   virtual jsi::Value getLog(jsi::Runtime &rt, jsi::Object query) = 0;
   virtual jsi::Value destroyLog(jsi::Runtime &rt) = 0;
   virtual jsi::Value uploadLog(jsi::Runtime &rt, jsi::String url, jsi::Object query) = 0;
-  virtual void setLiveActivityEnabled(jsi::Runtime &rt, bool enabled) = 0;
-  virtual jsi::Value getLiveActivityEnabled(jsi::Runtime &rt) = 0;
-  virtual jsi::Value startLiveActivity(jsi::Runtime &rt, jsi::String name, jsi::String activityType) = 0;
-  virtual void updateLiveActivity(jsi::Runtime &rt, double distance, double duration, jsi::String pace, double speed, double calories, jsi::String gpsStatus, bool isPaused) = 0;
-  virtual jsi::Value endLiveActivity(jsi::Runtime &rt, double distance, double duration, double calories) = 0;
   virtual jsi::Value requestTemporaryFullAccuracy(jsi::Runtime &rt, jsi::String purpose) = 0;
   virtual jsi::Value isIgnoringBatteryOptimizations(jsi::Runtime &rt) = 0;
   virtual jsi::Value requestBatteryOptimizationPermission(jsi::Runtime &rt) = 0;
@@ -93,7 +88,7 @@ public:
 };
 
 template <typename T>
-class JSI_EXPORT NativeFitnessGeolocationCxxSpec : public TurboModule {
+class JSI_EXPORT NativeGeolocationProCxxSpec : public TurboModule {
 public:
   jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
     return delegate_.create(rt, propName);
@@ -103,19 +98,19 @@ public:
     return delegate_.getPropertyNames(runtime);
   }
 
-  static constexpr std::string_view kModuleName = "FitnessGeolocation";
+  static constexpr std::string_view kModuleName = "GeolocationPro";
 
 protected:
-  NativeFitnessGeolocationCxxSpec(std::shared_ptr<CallInvoker> jsInvoker)
-    : TurboModule(std::string{NativeFitnessGeolocationCxxSpec::kModuleName}, jsInvoker),
+  NativeGeolocationProCxxSpec(std::shared_ptr<CallInvoker> jsInvoker)
+    : TurboModule(std::string{NativeGeolocationProCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
 
 private:
-  class Delegate : public NativeFitnessGeolocationCxxSpecJSI {
+  class Delegate : public NativeGeolocationProCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeFitnessGeolocationCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+      NativeGeolocationProCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
 
     }
 
@@ -487,46 +482,6 @@ private:
       return bridging::callFromJs<jsi::Value>(
           rt, &T::uploadLog, jsInvoker_, instance_, std::move(url), std::move(query));
     }
-    void setLiveActivityEnabled(jsi::Runtime &rt, bool enabled) override {
-      static_assert(
-          bridging::getParameterCount(&T::setLiveActivityEnabled) == 2,
-          "Expected setLiveActivityEnabled(...) to have 2 parameters");
-
-      return bridging::callFromJs<void>(
-          rt, &T::setLiveActivityEnabled, jsInvoker_, instance_, std::move(enabled));
-    }
-    jsi::Value getLiveActivityEnabled(jsi::Runtime &rt) override {
-      static_assert(
-          bridging::getParameterCount(&T::getLiveActivityEnabled) == 1,
-          "Expected getLiveActivityEnabled(...) to have 1 parameters");
-
-      return bridging::callFromJs<jsi::Value>(
-          rt, &T::getLiveActivityEnabled, jsInvoker_, instance_);
-    }
-    jsi::Value startLiveActivity(jsi::Runtime &rt, jsi::String name, jsi::String activityType) override {
-      static_assert(
-          bridging::getParameterCount(&T::startLiveActivity) == 3,
-          "Expected startLiveActivity(...) to have 3 parameters");
-
-      return bridging::callFromJs<jsi::Value>(
-          rt, &T::startLiveActivity, jsInvoker_, instance_, std::move(name), std::move(activityType));
-    }
-    void updateLiveActivity(jsi::Runtime &rt, double distance, double duration, jsi::String pace, double speed, double calories, jsi::String gpsStatus, bool isPaused) override {
-      static_assert(
-          bridging::getParameterCount(&T::updateLiveActivity) == 8,
-          "Expected updateLiveActivity(...) to have 8 parameters");
-
-      return bridging::callFromJs<void>(
-          rt, &T::updateLiveActivity, jsInvoker_, instance_, std::move(distance), std::move(duration), std::move(pace), std::move(speed), std::move(calories), std::move(gpsStatus), std::move(isPaused));
-    }
-    jsi::Value endLiveActivity(jsi::Runtime &rt, double distance, double duration, double calories) override {
-      static_assert(
-          bridging::getParameterCount(&T::endLiveActivity) == 4,
-          "Expected endLiveActivity(...) to have 4 parameters");
-
-      return bridging::callFromJs<jsi::Value>(
-          rt, &T::endLiveActivity, jsInvoker_, instance_, std::move(distance), std::move(duration), std::move(calories));
-    }
     jsi::Value requestTemporaryFullAccuracy(jsi::Runtime &rt, jsi::String purpose) override {
       static_assert(
           bridging::getParameterCount(&T::requestTemporaryFullAccuracy) == 2,
@@ -673,7 +628,7 @@ private:
     }
 
   private:
-    friend class NativeFitnessGeolocationCxxSpec;
+    friend class NativeGeolocationProCxxSpec;
     T *instance_;
   };
 

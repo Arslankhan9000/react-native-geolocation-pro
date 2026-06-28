@@ -11,7 +11,6 @@ export { TimeBasedTracker, timeBasedTracker } from '../TimeBasedTracker';
 export { SmartGPSController, smartGPSController } from '../SmartGPSController';
 export { Tracking } from '../Tracking';
 export { MetricsV2, computeMetricsV2 } from '../MetricsV2';
-export { LiveActivity } from '../LiveActivity';
 export { FitnessTrackingService, default as fitnessTrackingService } from '../FitnessTrackingService';
 export { OEMBatteryManager } from '../OEMBatteryManager';
 export { registerHeadlessTask, isHeadlessTaskRegistered } from '../HeadlessTask';

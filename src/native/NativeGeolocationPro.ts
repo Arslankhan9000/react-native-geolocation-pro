@@ -78,20 +78,7 @@ export interface Spec extends TurboModule {
   destroyLog(): Promise<number>;
   uploadLog(url: string, query: Object): Promise<boolean>;
 
-  // iOS Live Activities (no-ops on unsupported platforms)
-  setLiveActivityEnabled(enabled: boolean): void;
-  getLiveActivityEnabled(): Promise<boolean>;
-  startLiveActivity(name: string, activityType: string): Promise<void>;
-  updateLiveActivity(
-    distance: number,
-    duration: number,
-    pace: string,
-    speed: number,
-    calories: number,
-    gpsStatus: string,
-    isPaused: boolean,
-  ): void;
-  endLiveActivity(distance: number, duration: number, calories: number): Promise<void>;
+
 
   // Platform-specific
   requestTemporaryFullAccuracy(purpose: string): Promise<boolean>;

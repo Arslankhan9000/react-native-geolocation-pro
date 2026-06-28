@@ -15,9 +15,9 @@
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
 
-// Avoid multiple includes of FitnessGeolocationSpec symbols
-#ifndef FitnessGeolocationSpec_H
-#define FitnessGeolocationSpec_H
+// Avoid multiple includes of GeolocationProSpec symbols
+#ifndef GeolocationProSpec_H
+#define GeolocationProSpec_H
 
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
@@ -33,7 +33,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@protocol NativeFitnessGeolocationSpec <RCTBridgeModule, RCTTurboModule>
+@protocol NativeGeolocationProSpec <RCTBridgeModule, RCTTurboModule>
 
 - (void)addListener:(NSString *)eventName;
 - (void)removeListeners:(double)count;
@@ -151,25 +151,6 @@ NS_ASSUME_NONNULL_BEGIN
             query:(NSDictionary *)query
           resolve:(RCTPromiseResolveBlock)resolve
            reject:(RCTPromiseRejectBlock)reject;
-- (void)setLiveActivityEnabled:(BOOL)enabled;
-- (void)getLiveActivityEnabled:(RCTPromiseResolveBlock)resolve
-                        reject:(RCTPromiseRejectBlock)reject;
-- (void)startLiveActivity:(NSString *)name
-             activityType:(NSString *)activityType
-                  resolve:(RCTPromiseResolveBlock)resolve
-                   reject:(RCTPromiseRejectBlock)reject;
-- (void)updateLiveActivity:(double)distance
-                  duration:(double)duration
-                      pace:(NSString *)pace
-                     speed:(double)speed
-                  calories:(double)calories
-                 gpsStatus:(NSString *)gpsStatus
-                  isPaused:(BOOL)isPaused;
-- (void)endLiveActivity:(double)distance
-               duration:(double)duration
-               calories:(double)calories
-                resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject;
 - (void)requestTemporaryFullAccuracy:(NSString *)purpose
                              resolve:(RCTPromiseResolveBlock)resolve
                               reject:(RCTPromiseRejectBlock)reject;
@@ -217,7 +198,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-@interface NativeFitnessGeolocationSpecBase : NSObject {
+@interface NativeGeolocationProSpecBase : NSObject {
 @protected
 facebook::react::EventEmitterCallback _eventEmitterCallback;
 }
@@ -228,13 +209,13 @@ facebook::react::EventEmitterCallback _eventEmitterCallback;
 
 namespace facebook::react {
   /**
-   * ObjC++ class for module 'NativeFitnessGeolocation'
+   * ObjC++ class for module 'NativeGeolocationPro'
    */
-  class JSI_EXPORT NativeFitnessGeolocationSpecJSI : public ObjCTurboModule {
+  class JSI_EXPORT NativeGeolocationProSpecJSI : public ObjCTurboModule {
   public:
-    NativeFitnessGeolocationSpecJSI(const ObjCTurboModule::InitParams &params);
+    NativeGeolocationProSpecJSI(const ObjCTurboModule::InitParams &params);
   };
 } // namespace facebook::react
 
 NS_ASSUME_NONNULL_END
-#endif // FitnessGeolocationSpec_H
+#endif // GeolocationProSpec_H
