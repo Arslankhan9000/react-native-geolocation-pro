@@ -712,33 +712,8 @@ final class LocationEngine: NSObject {
   func createSession(name: String, activityType: String, extras: String?) -> String {
     let id = database.createSession(name: name, activityType: activityType, extras: extras)
     currentSessionId = id
-    currentActivityType = activityType
-    currentActivityType = activityType
-    sessionStartTime = Date()
     cumulativeDistance = 0
     lastProcessedLocation = nil
-    
-    // Start Live Activity if enabled.
-    // Issue #4 fix: Task body is wrapped in do/catch so any throw from startActivity
-    // (e.g. ActivityKit internal error) is logged rather than silently discarded.
-    if let manager = liveActivityManager {
-      let sessionName = name
-      let actType = activityType
-      Task { @MainActor in
-        do {
-          try await manager.startActivity(
-            workoutName: sessionName,
-            activityType: actType,
-            targetDistance: nil,
-            targetDuration: nil
-          )
-        } catch {
-          // Non-fatal: Live Activity start failed. GPS tracking continues normally.
-          os_log(.error, log: OSLog(subsystem: "com.fitnessgeolocation", category: "liveactivity"),
-                 "create_session_live_activity_start_error: %@", error.localizedDescription)
-        }
-      }
-    }
     
     os_log(.debug, log: oslog, "session_created id=%@ name=%@", id, name)
     devLog("info", "ActivityManager", "session_created", ["sessionId": id, "name": name])
@@ -748,29 +723,8 @@ final class LocationEngine: NSObject {
   func endSession(_ sessionId: String, data: [String: Any]) {
     database.endSession(sessionId, data: data)
     
-    // End Live Activity if active.
-    // endActivity() is now throwing — must use try/catch inside Task.
-    if currentSessionId == sessionId, let manager = liveActivityManager {
-      let totalDist = data["totalDistance"] as? Double
-      let totalDur  = (data["totalDuration"] as? Double).map { $0 / 1000.0 }
-      let totalCal  = data["calories"] as? Int
-      Task { @MainActor in
-        do {
-          try await manager.endActivity(
-            finalDistance: totalDist,
-            finalDuration: totalDur,
-            finalCalories: totalCal
-          )
-        } catch {
-          os_log(.error, log: OSLog(subsystem: "com.fitnessgeolocation", category: "liveactivity"),
-                 "end_session_live_activity_error: %@", error.localizedDescription)
-        }
-      }
-    }
-    
     if currentSessionId == sessionId { 
       currentSessionId = nil
-      sessionStartTime = nil
     }
     
     os_log(.debug, log: oslog, "session_ended id=%@ dist=%.1f pts=%d",
@@ -1713,19 +1667,13 @@ final class LocationEngine: NSObject {
    * Live Activity is OFF by default for security and privacy.
    */
   func setLiveActivityEnabled(_ enabled: Bool) {
-    if #available(iOS 16.1, *) {
-      liveActivityManager?.setEnabled(enabled)
-      os_log(.debug, log: oslog, "live_activity_enabled=%d", enabled)
-    }
+    // No-op
   }
   
   /**
    * Check if Live Activity is enabled by user.
    */
   func isLiveActivityEnabled() -> Bool {
-    if #available(iOS 16.1, *) {
-      return liveActivityManager?.isUserEnabled ?? false
-    }
     return false
   }
   
@@ -1733,9 +1681,6 @@ final class LocationEngine: NSObject {
    * Check if Live Activity is currently active (showing).
    */
   func isLiveActivityActive() -> Bool {
-    if #available(iOS 16.1, *) {
-      return liveActivityManager?.isActive ?? false
-    }
     return false
   }
   
@@ -1743,9 +1688,6 @@ final class LocationEngine: NSObject {
    * Check if device supports Live Activity feature (iOS 16.1+).
    */
   func isLiveActivitySupported() -> Bool {
-    if #available(iOS 16.1, *) {
-      return liveActivityManager?.isSupported ?? false
-    }
     return false
   }
 }
