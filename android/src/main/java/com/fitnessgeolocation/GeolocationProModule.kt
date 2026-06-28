@@ -17,14 +17,14 @@ import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.modules.core.PermissionAwareActivity
 import com.facebook.react.modules.core.PermissionListener
 
-class FitnessGeolocationModule(private val reactContext: ReactApplicationContext) :
+class GeolocationProModule(private val reactContext: ReactApplicationContext) :
   ReactContextBaseJavaModule(reactContext),
   LocationEngine.Listener,
   PermissionListener,
   LifecycleEventListener {
 
   companion object {
-    const val NAME = "FitnessGeolocation"
+    const val NAME = "GeolocationPro"
   }
 
   private val engine = LocationEngine.getInstance(reactContext)

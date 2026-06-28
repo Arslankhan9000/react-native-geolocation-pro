@@ -1,8 +1,8 @@
 import { NativeEventEmitter } from 'react-native';
 import type { MotionActivityType } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 const emitter = new NativeEventEmitter(Native);
 
 export interface MotionActivityEvent {

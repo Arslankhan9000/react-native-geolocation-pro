@@ -2,7 +2,7 @@ import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry } from 'react-native';
 
 /**
- * TurboModule spec (codegen) for FitnessGeolocation.
+ * TurboModule spec (codegen) for GeolocationPro.
  *
  * Design rules:
  * - Keep types permissive (`Record<string, unknown>`) to avoid breaking rapid iteration.
@@ -120,5 +120,5 @@ export interface Spec extends TurboModule {
   pedometerOnAppForeground(): void;
 }
 
-export default TurboModuleRegistry.get<Spec>('FitnessGeolocation');
+export default TurboModuleRegistry.get<Spec>('GeolocationPro');
 

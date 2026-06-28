@@ -360,7 +360,7 @@ class DebugMonitor: NSObject {
     guard enabled else { return }
     let resolvedTitle = title
       ?? UserDefaults.standard.string(forKey: "notification_title")
-      ?? "FitnessGeolocation"
+      ?? "GeolocationPro"
     notifications.postLocalNotification(title: resolvedTitle, body: body)
   }
 

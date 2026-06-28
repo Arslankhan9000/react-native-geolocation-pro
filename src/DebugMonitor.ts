@@ -6,9 +6,9 @@ import type {
   DebugLifecycleSound,
   LocationSubscription,
 } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 const emitter = new NativeEventEmitter(Native);
 const TAG = 'FitnessGeoDebug';
 

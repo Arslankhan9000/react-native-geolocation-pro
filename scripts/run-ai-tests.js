@@ -21,14 +21,14 @@ function read(file) {
   return fs.readFileSync(path.join(ROOT, file), 'utf8');
 }
 
-console.log('FitnessGeolocation AI Test Runner v3.0.0\n');
+console.log('GeolocationPro AI Test Runner v3.0.0\n');
 
 // ─── 1. Pattern manifest ───────────────────────────────────────────────────
 const patterns = JSON.parse(read('scripts/ai-test-patterns.json'));
 ok(`Loaded ${patterns.patterns.length} test patterns`);
 
 // ─── 2. iOS bridge methods (.m) ────────────────────────────────────────────
-const bridgeM = read('ios/FitnessGeolocation/FitnessGeolocation.m');
+const bridgeM = read('ios/GeolocationPro/GeolocationPro.m');
 const iosMethods = [...bridgeM.matchAll(/RCT_EXTERN_METHOD\((\w+)/g)].map(m => m[1]);
 
 const requiredNative = new Set();
@@ -55,7 +55,7 @@ for (const method of requiredNative) {
 }
 
 // ─── 3. Android @ReactMethod ───────────────────────────────────────────────
-const moduleKt = read('android/src/main/java/com/fitnessgeolocation/FitnessGeolocationModule.kt');
+const moduleKt = read('android/src/main/java/com/fitnessgeolocation/GeolocationProModule.kt');
 const androidMethods = [...moduleKt.matchAll(/fun (\w+)\(/g)]
   .map(m => m[1])
   .filter(n => !['onHostResume', 'onHostPause', 'onHostDestroy', 'invalidate', 'getName'].includes(n));
@@ -87,9 +87,9 @@ for (const exp of requiredExports) {
 
 // ─── 5. Native source files (no dead duplicates) ───────────────────────────
 const deadFiles = [
-  'ios/FitnessGeolocation/GeofenceManager.swift',
-  'ios/FitnessGeolocation/KalmanFilter.swift',
-  'ios/FitnessGeolocation/DeadReckoningEngine.swift',
+  'ios/GeolocationPro/GeofenceManager.swift',
+  'ios/GeolocationPro/KalmanFilter.swift',
+  'ios/GeolocationPro/DeadReckoningEngine.swift',
   'android/src/main/java/com/fitnessgeolocation/FitnessHeadlessTaskService.kt',
 ];
 for (const f of deadFiles) {
@@ -98,10 +98,10 @@ for (const f of deadFiles) {
 }
 
 const requiredNativeFiles = [
-  'ios/FitnessGeolocation/GeoMath.swift',
-  'ios/FitnessGeolocation/ProviderMonitor.swift',
-  'ios/FitnessGeolocation/ScheduleManager.swift',
-  'ios/FitnessGeolocation/NativeLogger.swift',
+  'ios/GeolocationPro/GeoMath.swift',
+  'ios/GeolocationPro/ProviderMonitor.swift',
+  'ios/GeolocationPro/ScheduleManager.swift',
+  'ios/GeolocationPro/NativeLogger.swift',
   'ios/Shared/WorkoutLiveActivityAttributes.swift',
   'ios/Shared/WorkoutLiveActivityViews.swift',
   'android/src/main/java/com/fitnessgeolocation/GeoMath.kt',
@@ -116,7 +116,7 @@ for (const f of requiredNativeFiles) {
 }
 
 // ─── 6. Events in iOS supportedEvents ──────────────────────────────────────
-const swiftBridge = read('ios/FitnessGeolocation/FitnessGeolocation.swift');
+const swiftBridge = read('ios/GeolocationPro/GeolocationPro.swift');
 const requiredEvents = ['location', 'httpResponse', 'geofence', 'geofencesChange', 'schedule', 'motionchange', 'heartbeat', 'enabledchange', 'powerSaveChange', 'connectivityChange'];
 for (const ev of requiredEvents) {
   if (swiftBridge.includes(`"${ev}"`)) ok(`Event: ${ev}`);

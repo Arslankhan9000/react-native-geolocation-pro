@@ -2,13 +2,13 @@
  * Subsystem registry — documents modular import paths.
  */
 export const SUBSYSTEMS = {
-  core: 'react-native-fitness-geolocation/core',
-  geolocation: 'react-native-fitness-geolocation/geolocation',
-  pedometer: 'react-native-fitness-geolocation/pedometer',
-  geofence: 'react-native-fitness-geolocation/geofence',
-  activity: 'react-native-fitness-geolocation/activity',
-  sync: 'react-native-fitness-geolocation/sync',
-  diagnostics: 'react-native-fitness-geolocation/diagnostics',
+  core: 'react-native-geolocation-pro/core',
+  geolocation: 'react-native-geolocation-pro/geolocation',
+  pedometer: 'react-native-geolocation-pro/pedometer',
+  geofence: 'react-native-geolocation-pro/geofence',
+  activity: 'react-native-geolocation-pro/activity',
+  sync: 'react-native-geolocation-pro/sync',
+  diagnostics: 'react-native-geolocation-pro/diagnostics',
 } as const;
 
 export type SubsystemId = keyof typeof SUBSYSTEMS;

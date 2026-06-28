@@ -5176,9 +5176,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-fitness-geolocation@workspace:.":
+"react-native-geolocation-pro@workspace:.":
   version: 0.0.0-use.local
-  resolution: "react-native-fitness-geolocation@workspace:."
+  resolution: "react-native-geolocation-pro@workspace:."
   dependencies:
     "@types/jest": "npm:^29.5.14"
     jest: "npm:^29.7.0"
@@ -5191,7 +5191,7 @@ __metadata:
     react: "*"
     react-native: ">=0.73.0"
   bin:
-    react-native-fitness-geolocation: scripts/verify-setup.js
+    react-native-geolocation-pro: scripts/verify-setup.js
   languageName: unknown
   linkType: soft
 

@@ -1,8 +1,8 @@
-import { getFitnessGeolocationNative } from '../native/getNativeModule';
+import { getGeolocationProNative } from '../native/getNativeModule';
 import type { ActivityOptions, ActivitySummary } from '../types';
 import { diagnosticsEngine } from './DiagnosticsEngine';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export interface CreateSessionParams {
   name: string;

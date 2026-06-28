@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { getFitnessGeolocationNative } from '../native/getNativeModule';
+import { getGeolocationProNative } from '../native/getNativeModule';
 
 export type DiagnosticsLevel = 'debug' | 'info' | 'warn' | 'error';
 
@@ -12,7 +12,7 @@ export interface DiagnosticsTimelineRow {
   data?: Record<string, unknown>;
 }
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 /**
  * DiagnosticsEngine

@@ -1,6 +1,6 @@
 # Pedometer Module
 
-Passive, notification-free step counting for `react-native-fitness-geolocation`.
+Passive, notification-free step counting for `react-native-geolocation-pro`.
 
 ## Why a separate module?
 
@@ -47,7 +47,7 @@ References: [stepsy](https://github.com/nvllz/stepsy), [walk-count](https://gith
 ## Usage
 
 ```ts
-import { Pedometer } from 'react-native-fitness-geolocation';
+import { Pedometer } from 'react-native-geolocation-pro';
 
 // On app launch
 await Pedometer.restore();

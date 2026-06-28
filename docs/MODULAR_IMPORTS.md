@@ -3,11 +3,11 @@
 ## Simple install (default)
 
 ```bash
-yarn add react-native-fitness-geolocation
+yarn add react-native-geolocation-pro
 ```
 
 ```ts
-import Geolocation, { Pedometer, Geofencing, ActivityManager } from 'react-native-fitness-geolocation';
+import Geolocation, { Pedometer, Geofencing, ActivityManager } from 'react-native-geolocation-pro';
 ```
 
 **One package, everything included** — same as before. Subpaths are optional for bundle size.
@@ -16,28 +16,28 @@ import Geolocation, { Pedometer, Geofencing, ActivityManager } from 'react-nativ
 
 | Subsystem | Import | Lifecycle |
 |-----------|--------|-----------|
-| Core | `react-native-fitness-geolocation/core` | Permissions, types, config |
-| Geolocation | `react-native-fitness-geolocation/geolocation` | `Geolocation.watchPosition` / `stopObserving` |
-| Pedometer | `react-native-fitness-geolocation/pedometer` | `Pedometer.start` / `stop` (no GPS) |
-| Geofence | `react-native-fitness-geolocation/geofence` | Geofencing + Spatial |
-| Activity | `react-native-fitness-geolocation/activity` | ActivityManager sessions |
-| Sync | `react-native-fitness-geolocation/sync` | HttpSync, SyncEngine |
-| Diagnostics | `react-native-fitness-geolocation/diagnostics` | DebugMonitor, Health |
+| Core | `react-native-geolocation-pro/core` | Permissions, types, config |
+| Geolocation | `react-native-geolocation-pro/geolocation` | `Geolocation.watchPosition` / `stopObserving` |
+| Pedometer | `react-native-geolocation-pro/pedometer` | `Pedometer.start` / `stop` (no GPS) |
+| Geofence | `react-native-geolocation-pro/geofence` | Geofencing + Spatial |
+| Activity | `react-native-geolocation-pro/activity` | ActivityManager sessions |
+| Sync | `react-native-geolocation-pro/sync` | HttpSync, SyncEngine |
+| Diagnostics | `react-native-geolocation-pro/diagnostics` | DebugMonitor, Health |
 
-**Backward compatible:** `import Geolocation from 'react-native-fitness-geolocation'` still works.
+**Backward compatible:** `import Geolocation from 'react-native-geolocation-pro'` still works.
 
 ## Examples
 
 ```ts
 // Pedometer-only app (no GPS imports in JS bundle)
-import { Pedometer, PedometerMetrics } from 'react-native-fitness-geolocation/pedometer';
+import { Pedometer, PedometerMetrics } from 'react-native-geolocation-pro/pedometer';
 
 // GPS-only app
-import { Geolocation } from 'react-native-fitness-geolocation/geolocation';
+import { Geolocation } from 'react-native-geolocation-pro/geolocation';
 
 // Combined — separate lifecycles
-import { Geolocation } from 'react-native-fitness-geolocation/geolocation';
-import { Pedometer } from 'react-native-fitness-geolocation/pedometer';
+import { Geolocation } from 'react-native-geolocation-pro/geolocation';
+import { Pedometer } from 'react-native-geolocation-pro/pedometer';
 
 await Pedometer.start();
 await Geolocation.ready({ geolocation: { /* … */ } });
@@ -51,7 +51,7 @@ await Geolocation.ready({ geolocation: { /* … */ } });
 | **JavaScript** | Yes — Metro/webpack resolve only imported subpaths |
 | **Native iOS/Android** | Single module today — all native code links via one pod/gradle project |
 
-Native optional feature flags (e.g. `FitnessGeolocation/PedometerOnly`) are planned; JS modular imports ship now without breaking current consumers.
+Native optional feature flags (e.g. `GeolocationPro/PedometerOnly`) are planned; JS modular imports ship now without breaking current consumers.
 
 ## Design rules
 

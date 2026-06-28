@@ -64,7 +64,7 @@
 ### iOS — Live Activities (Lock Screen & Dynamic Island)
 - New `LiveActivity` JS module: `start`, `update`, `end`, `setEnabled`, `isEnabled`
 - Native `LiveActivityManager.swift` (ActivityKit, iOS 16.1+): circuit-breaker, stale-date management, calorie estimation
-- 5 new RCT bridge methods in `FitnessGeolocation.swift` / `.m`
+- 5 new RCT bridge methods in `GeolocationPro.swift` / `.m`
 - `NSSupportsLiveActivities` + `NSSupportsLiveActivitiesFrequentUpdates` keys documented for host app `Info.plist`
 - `WorkoutLiveActivity.swift` — complete SwiftUI widget for Lock Screen, Dynamic Island compact/expanded/minimal, and StandBy
 
@@ -78,7 +78,7 @@
 - `SessionEngine`: aggregates all above; hot path ~2 µs/fix on A15 Bionic (JS bridge alone costs 100–300 µs)
 - `TrackEngineBridge.h/.mm`: ObjC++ bridge exposes engine to Swift; `TEFixResult` carries filtered coords, pace, speed, LA gate flag
 - `LocationEngine.swift` now uses C++ engine for filtering, distance accumulation, and native Live Activity updates (no JS bridge crossing on the update path)
-- `FitnessGeolocation-Bridging-Header.h` added for Swift ↔ ObjC++ interop
+- `GeolocationPro-Bridging-Header.h` added for Swift ↔ ObjC++ interop
 
 ### Android — Bug fixes & reliability
 - **Fixed**: `AndroidManifest.xml` declared `.HeadlessTaskService` but actual class is `FitnessHeadlessTaskService` — caused `ClassNotFoundException` at runtime
@@ -103,4 +103,4 @@
 - JS: AppState foreground drain, timeout support, `setRNConfiguration`, `PositionError` export
 - Optional `FitnessEngine`, `MotionEngine`, `PermissionManager` for workout apps
 - Motion tracking opt-in via `enableMotion` (not auto-started on every watch)
-- `npx react-native-fitness-geolocation verify-setup` CLI
+- `npx react-native-geolocation-pro verify-setup` CLI

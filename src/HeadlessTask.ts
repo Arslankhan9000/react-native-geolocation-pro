@@ -1,10 +1,10 @@
 import { AppRegistry } from 'react-native';
 import type { HeadlessEvent, HeadlessTaskCallback } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
-const TAG = 'FitnessGeolocationHeadlessTask';
+const TAG = 'GeolocationProHeadlessTask';
 
 /**
  * Android Headless Task support.
@@ -18,7 +18,7 @@ const TAG = 'FitnessGeolocationHeadlessTask';
  *
  * Usage — call ONCE in your index.js (root file):
  * ```js
- * import { registerHeadlessTask } from 'react-native-fitness-geolocation';
+ * import { registerHeadlessTask } from 'react-native-geolocation-pro';
  *
  * registerHeadlessTask(async (event) => {
  *   if (event.name === 'location') {

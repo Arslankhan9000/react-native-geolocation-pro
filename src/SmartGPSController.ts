@@ -1,7 +1,7 @@
 import type { GpsStrength, GpsStrengthEvent, SmartGPSConfig } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 type GpsStrengthCallback = (event: GpsStrengthEvent) => void;
 

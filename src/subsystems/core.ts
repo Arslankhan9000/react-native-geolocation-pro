@@ -1,6 +1,6 @@
 /**
  * Shared kernel — permissions, types, platform helpers.
- * Import: `react-native-fitness-geolocation/core`
+ * Import: `react-native-geolocation-pro/core`
  */
 export { PermissionManager } from '../PermissionManager';
 export { PlatformSupport, requiresNotificationPermission, requiresBackgroundLocationPermission } from '../platform/PlatformSupport';

@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentLinkedQueue
  */
 object HeadlessTaskManager {
   internal const val TAG = "FitnessGeoHeadless"
-  internal const val TASK_NAME = "FitnessGeolocationHeadlessTask"
+  internal const val TASK_NAME = "GeolocationProHeadlessTask"
   private val eventQueue = ConcurrentLinkedQueue<HeadlessTaskEvent>()
   private var isProcessing = false
 

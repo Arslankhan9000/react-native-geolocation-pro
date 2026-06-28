@@ -1,9 +1,9 @@
 import { AppState } from 'react-native';
 import type { HttpConfig } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 import { diagnosticsEngine } from './engines/DiagnosticsEngine';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export interface SyncEngineConfig extends HttpConfig {
   /** Max retry attempts per run */

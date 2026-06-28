@@ -1,8 +1,8 @@
 import { NativeModules, Platform, TurboModuleRegistry } from 'react-native';
-import type { Spec } from './NativeFitnessGeolocation';
+import type { Spec } from './NativeGeolocationPro';
 
 const LINKING_ERROR =
-  `The package 'react-native-fitness-geolocation' doesn't seem to be linked. ` +
+  `The package 'react-native-geolocation-pro' doesn't seem to be linked. ` +
   'Run pod install (iOS) and rebuild the app.';
 
 /**
@@ -15,11 +15,11 @@ const LINKING_ERROR =
  * the existing JS surface while we migrate modules incrementally to typed calls.
  * The TurboModule spec remains the source of truth for codegen.
  */
-export function getFitnessGeolocationNative(): any {
-  const turbo = TurboModuleRegistry.get<Spec>('FitnessGeolocation');
+export function getGeolocationProNative(): any {
+  const turbo = TurboModuleRegistry.get<Spec>('GeolocationPro');
   if (turbo) return turbo as any;
 
-  const legacy = (NativeModules as any).FitnessGeolocation;
+  const legacy = (NativeModules as any).GeolocationPro;
   if (legacy) return legacy as any;
 
   // Provide a proxy for consistent error messaging (mirrors prior behavior)

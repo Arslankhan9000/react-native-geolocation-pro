@@ -1,11 +1,11 @@
-# react-native-fitness-geolocation
+# react-native-geolocation-pro
 
 Production-grade React Native GPS for **fitness and activity tracking** apps — background location, native SQLite persistence, motion auto-pause, and Live Activities.
 
 Built as an open-source (MIT) alternative to Transistorsoft `react-native-background-geolocation`, tailored specifically for high-frequency fitness apps (like Strava or Nike Run Club). 
 
 ```bash
-npm install react-native-fitness-geolocation
+npm install react-native-geolocation-pro
 cd ios && pod install
 ```
 
@@ -35,7 +35,7 @@ It offers two APIs: a standard drop-in replacement for `@react-native-community/
 ## Quick start
 
 ```javascript
-import Geolocation from 'react-native-fitness-geolocation';
+import Geolocation from 'react-native-geolocation-pro';
 
 // One-shot location (map pin, start screen)
 Geolocation.getCurrentPosition(
@@ -66,7 +66,7 @@ Geolocation.clearWatch(watchId);
 Use built-in helpers or your own flow:
 
 ```javascript
-import { PermissionManager } from 'react-native-fitness-geolocation';
+import { PermissionManager } from 'react-native-geolocation-pro';
 
 const result = await PermissionManager.requestFitnessPermissions({
   includeMotion: true, // Android ACTIVITY_RECOGNITION
@@ -101,7 +101,7 @@ console.log(`Delivered ${count} queued points`);
 For workout recording, use the native-first lifecycle API. This gives the app a clear state machine: configure, subscribe, start native recording, sync the native SQLite queue, then stop.
 
 ```javascript
-import { BackgroundGeolocation } from 'react-native-fitness-geolocation';
+import { BackgroundGeolocation } from 'react-native-geolocation-pro';
 
 const sub = BackgroundGeolocation.onLocation(
   async location => {
@@ -149,7 +149,7 @@ Useful events include `location-raw`, `location-drop`, `location-persist`, `pers
 Verify your app:
 
 ```bash
-npx react-native-fitness-geolocation verify-setup
+npx react-native-geolocation-pro verify-setup
 ```
 
 ## Fitness apps (optional layer)
@@ -157,7 +157,7 @@ npx react-native-fitness-geolocation verify-setup
 For full workout orchestration — permissions + GPS + motion + auto-pause:
 
 ```javascript
-import { createFitnessEngine } from 'react-native-fitness-geolocation';
+import { createFitnessEngine } from 'react-native-geolocation-pro';
 
 const engine = createFitnessEngine({ autoPause: true, includePedometer: false });
 
@@ -178,7 +178,7 @@ engine.stop();
 
 ```diff
 - import Geolocation from '@react-native-community/geolocation';
-+ import Geolocation from 'react-native-fitness-geolocation';
++ import Geolocation from 'react-native-geolocation-pro';
 ```
 
 Same API: `getCurrentPosition`, `watchPosition`, `clearWatch`, `requestAuthorization`, `setRNConfiguration`.

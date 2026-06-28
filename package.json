@@ -1,5 +1,5 @@
 {
-  "name": "react-native-fitness-geolocation",
+  "name": "react-native-geolocation-pro",
   "version": "3.0.1",
   "description": "Production-grade React Native fitness GPS — background tracking, geofencing, schedules, HTTP sync, native SQLite. MIT alternative to Transistorsoft.",
   "main": "lib/commonjs/index.js",
@@ -67,7 +67,7 @@
     "docs",
     "scripts",
     "react-native.config.js",
-    "FitnessGeolocation.podspec",
+    "GeolocationPro.podspec",
     "AGENTS.md",
     "!**/__tests__",
     "!**/__fixtures__",
@@ -107,19 +107,19 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Arslankhan9000/react-native-fitness-geolocation.git"
+    "url": "https://github.com/Arslankhan9000/react-native-geolocation-pro.git"
   },
   "bugs": {
-    "url": "https://github.com/Arslankhan9000/react-native-fitness-geolocation/issues"
+    "url": "https://github.com/Arslankhan9000/react-native-geolocation-pro/issues"
   },
-  "homepage": "https://github.com/Arslankhan9000/react-native-fitness-geolocation#readme",
+  "homepage": "https://github.com/Arslankhan9000/react-native-geolocation-pro#readme",
   "bin": "scripts/verify-setup.js",
   "peerDependencies": {
     "react": "*",
     "react-native": ">=0.76.0"
   },
   "codegenConfig": {
-    "name": "FitnessGeolocationSpec",
+    "name": "GeolocationProSpec",
     "type": "modules",
     "jsSrcsDir": "src/native",
     "outputDir": {

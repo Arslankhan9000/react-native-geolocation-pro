@@ -1,8 +1,8 @@
 import { Linking, PermissionsAndroid, Platform } from 'react-native';
 import type { FitnessPermissionResult } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 const ANDROID_FINE = PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
 const ANDROID_BACKGROUND = PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION;

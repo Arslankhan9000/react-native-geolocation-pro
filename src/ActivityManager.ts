@@ -2,7 +2,7 @@ import { AppState } from 'react-native';
 import { TimeBasedTracker } from './TimeBasedTracker';
 import { SmartGPSController } from './SmartGPSController';
 import { PermissionManager } from './PermissionManager';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 import { resolveProfileDefaults } from './profiles/ActivityProfiles';
 import type {
   ActivityOptions,
@@ -18,7 +18,7 @@ import type {
 import { activityEngine } from './engines/ActivityEngine';
 import { diagnosticsEngine } from './engines/DiagnosticsEngine';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 type StateChangeCallback = (state: ActivityState) => void;
 type ActivityErrorCallback = (error: Error) => void;
@@ -208,7 +208,7 @@ export class ActivityManager {
       throw new Error('Location permission denied');
     }
     if (permResult.status === 'foreground_only') {
-      console.warn('[FitnessGeolocation] Only foreground permission granted — background tracking may be unreliable');
+      console.warn('[GeolocationPro] Only foreground permission granted — background tracking may be unreliable');
     }
 
     // 2. Create native session
@@ -248,7 +248,7 @@ export class ActivityManager {
     this.gpsUnsub = this.tracker.onGpsStrengthChange((strength) => {
       // If GPS drops to 'none', warn but keep trying
       if (strength === 'none' && __DEV__) {
-        console.warn('[FitnessGeolocation] GPS signal lost');
+        console.warn('[GeolocationPro] GPS signal lost');
       }
     });
 
@@ -308,7 +308,7 @@ export class ActivityManager {
     this._activeMs = Date.now() - this._startTime;
 
     if (__DEV__) {
-      console.log(`[FitnessGeolocation] Activity started: session=${sessionId}, mode=${this.options.trackingMode}`);
+      console.log(`[GeolocationPro] Activity started: session=${sessionId}, mode=${this.options.trackingMode}`);
       Native.devLog?.('info', 'ActivityManager', 'activity_started', {
         sessionId,
         mode: this.options.trackingMode,
@@ -449,7 +449,7 @@ export class ActivityManager {
     this._state = 'completed';
 
     if (__DEV__) {
-      console.log('[FitnessGeolocation] Activity ended:', summary);
+      console.log('[GeolocationPro] Activity ended:', summary);
       Native.devLog?.('info', 'ActivityManager', 'activity_ended', {
         sessionId: this._sessionId,
         duration: summary.duration,
@@ -529,7 +529,7 @@ export class ActivityManager {
       await Native.markSessionUploaded?.(sessionId);
       return true;
     } catch (error) {
-      console.warn('[FitnessGeolocation] Upload failed:', error);
+      console.warn('[GeolocationPro] Upload failed:', error);
       return false;
     }
   }

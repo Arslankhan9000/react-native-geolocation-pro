@@ -1,6 +1,6 @@
 # Configuration (Compound Config Groups)
 
-FitnessGeolocation supports **Transistorsoft-style compound configuration** passed from your app to the SDK.
+GeolocationPro supports **Transistorsoft-style compound configuration** passed from your app to the SDK.
 
 You can supply options either:
 
@@ -12,7 +12,7 @@ Compound groups are **normalized** into the existing flat config before being se
 ## Example
 
 ```typescript
-import BackgroundGeolocation, { LogLevel } from 'react-native-fitness-geolocation';
+import BackgroundGeolocation, { LogLevel } from 'react-native-geolocation-pro';
 
 await BackgroundGeolocation.ready({
   geolocation: {

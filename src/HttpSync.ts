@@ -1,8 +1,8 @@
 import { Platform } from 'react-native';
 import type { HttpConfig, HttpEvent, LocationSubscription } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 const TAG = 'FitnessGeoHttp';
 
 type HttpCallback = (event: HttpEvent) => void;

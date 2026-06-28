@@ -1,8 +1,8 @@
 import { Linking, NativeModules, Platform } from 'react-native';
 import type { OEMBatteryInfo } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 /**
  * OEM Battery Manager — handles per-manufacturer battery optimization settings.

@@ -2,7 +2,7 @@ import ActivityKit
 import Foundation
 
 /**
- * Canonical Live Activity schema — shared by the FitnessGeolocation pod and the host app's
+ * Canonical Live Activity schema — shared by the GeolocationPro pod and the host app's
  * Widget Extension target. ActivityKit matches activities by this type name across binaries.
  *
  * Host apps: add this file (and WorkoutLiveActivityViews.swift) to both the main app and

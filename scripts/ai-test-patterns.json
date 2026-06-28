@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "description": "AI agent test patterns for react-native-fitness-geolocation SDK",
+  "description": "AI agent test patterns for react-native-geolocation-pro SDK",
   "patterns": [
     { "id": "lifecycle.ready", "api": "Geolocation.ready", "native": ["ready"], "config": { "url": "https://example.com/loc", "autoSync": true } },
     { "id": "lifecycle.start-stop", "api": "Geolocation.start/stop", "native": ["start", "stop", "getState"] },

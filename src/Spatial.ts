@@ -1,8 +1,8 @@
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 import { diagnosticsEngine } from './engines/DiagnosticsEngine';
 import { distanceToPolylineMeters, bearingDegrees } from './internal/GeoMath';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export interface LatLng {
   latitude: number;

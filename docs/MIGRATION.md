@@ -1,12 +1,12 @@
 # Migration from @react-native-community/geolocation
 
-`react-native-fitness-geolocation` is designed as a **drop-in replacement** for most apps.
+`react-native-geolocation-pro` is designed as a **drop-in replacement** for most apps.
 
 ## Install
 
 ```bash
 npm uninstall @react-native-community/geolocation
-npm install react-native-fitness-geolocation
+npm install react-native-geolocation-pro
 cd ios && pod install
 ```
 
@@ -17,7 +17,7 @@ cd ios && pod install
 import Geolocation from '@react-native-community/geolocation';
 
 // After
-import Geolocation from 'react-native-fitness-geolocation';
+import Geolocation from 'react-native-geolocation-pro';
 ```
 
 No other code changes required for basic usage.
@@ -69,7 +69,7 @@ Community geolocation has no motion APIs. This package adds `enableMotion: true`
 If you used `react-native-geolocation-service` for permissions on iOS:
 
 ```javascript
-import Geolocation, { PermissionManager } from 'react-native-fitness-geolocation';
+import Geolocation, { PermissionManager } from 'react-native-geolocation-pro';
 
 await PermissionManager.requestForeground();
 Geolocation.getCurrentPosition(success, error);
@@ -84,7 +84,7 @@ import Geolocation, {
   GeolocationResponse,
   GeolocationOptions,
   PositionError,
-} from 'react-native-fitness-geolocation';
+} from 'react-native-geolocation-pro';
 ```
 
 ## Expo
@@ -93,4 +93,4 @@ Requires a **development build** (custom dev client). Add permissions via `app.j
 
 ## New Architecture
 
-Classic bridge today. TurboModule support planned — track [GitHub issues](https://github.com/Arslankhan9000/react-native-fitness-geolocation/issues).
+Classic bridge today. TurboModule support planned — track [GitHub issues](https://github.com/Arslankhan9000/react-native-geolocation-pro/issues).

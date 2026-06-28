@@ -246,7 +246,7 @@ final class LocationEngine: NSObject {
     configureBackgroundUpdatesIfAllowed()
     applyModeSettings()
     backgroundSession.start()
-    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? true
+    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? false
     locationManager.startUpdatingLocation()
     isWatching = true
     log("gps-resume", ["watchCount": watchIds.count])
@@ -359,7 +359,8 @@ final class LocationEngine: NSObject {
   // MARK: - Background
 
   private func configureBackgroundUpdatesIfAllowed() {
-    if currentAuthorizationStatus() == .authorizedAlways {
+    let status = currentAuthorizationStatus()
+    if status == .authorizedAlways || status == .authorizedWhenInUse {
       locationManager.allowsBackgroundLocationUpdates = true
       os_log(.debug, log: oslog, "background_updates_enabled")
       log("background-updates-enabled")
@@ -420,7 +421,7 @@ final class LocationEngine: NSObject {
 
   func getCurrentPosition(options: [String: Any] = [:], completion: @escaping (Result<StoredLocation, Error>) -> Void) {
     guard CLLocationManager.locationServicesEnabled() else {
-      completion(.failure(NSError(domain: "FitnessGeolocation", code: 2,
+      completion(.failure(NSError(domain: "GeolocationPro", code: 2,
         userInfo: [NSLocalizedDescriptionKey: "Location services disabled"])))
       return
     }
@@ -875,7 +876,7 @@ final class LocationEngine: NSObject {
     applyModeSettings()
     backgroundSession.start()
     persistWatchState()
-    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? true
+    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? false
     locationManager.startUpdatingLocation()
     os_log(.debug, log: oslog, "watch_start mode=%@ df=%.1f acc=%.1f always=%d",
            mode.rawValue, locationManager.distanceFilter, locationManager.desiredAccuracy, hasAlwaysAuthorization())
@@ -901,9 +902,6 @@ final class LocationEngine: NSObject {
     backgroundSession.stop()
     locationManager.stopUpdatingLocation()
     locationManager.showsBackgroundLocationIndicator = false
-    if hasAlwaysAuthorization() {
-      locationManager.allowsBackgroundLocationUpdates = false
-    }
     filter.reset()
     trackEngine.stopSession()
     clearWatchState()

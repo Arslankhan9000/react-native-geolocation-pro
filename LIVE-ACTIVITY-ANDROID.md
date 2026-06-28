@@ -113,17 +113,17 @@ val isActive = locationEngine.isLiveActivityActive()
 ### React Native Bridge
 
 ```typescript
-import FitnessGeolocation from 'react-native-fitness-geolocation';
+import GeolocationPro from 'react-native-geolocation-pro';
 
 // Check support
-const supported = await FitnessGeolocation.isLiveActivitySupported();
+const supported = await GeolocationPro.isLiveActivitySupported();
 
 // Enable Live Activity
-await FitnessGeolocation.setLiveActivityEnabled(true);
+await GeolocationPro.setLiveActivityEnabled(true);
 
 // Check status
-const enabled = await FitnessGeolocation.isLiveActivityEnabled();
-const active = await FitnessGeolocation.isLiveActivityActive();
+const enabled = await GeolocationPro.isLiveActivityEnabled();
+const active = await GeolocationPro.isLiveActivityActive();
 ```
 
 ## Custom Layouts

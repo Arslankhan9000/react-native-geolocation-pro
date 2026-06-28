@@ -1,4 +1,4 @@
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 import type { MetricsV2Point, MetricsV2Summary } from './metrics/computeMetricsV2';
 import { computeMetricsV2 } from './metrics/computeMetricsV2';
 
@@ -14,7 +14,7 @@ import { computeMetricsV2 } from './metrics/computeMetricsV2';
  * This JS implementation ships now as a stable API and as a test oracle for native parity.
  */
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export { computeMetricsV2 } from './metrics/computeMetricsV2';
 

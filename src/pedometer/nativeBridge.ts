@@ -1,4 +1,4 @@
-import { getFitnessGeolocationNative } from '../native/getNativeModule';
+import { getGeolocationProNative } from '../native/getNativeModule';
 
 type NativePedometer = {
   pedometerIsSupported?: () => Promise<Record<string, unknown>>;
@@ -15,7 +15,7 @@ let cached: NativePedometer | null = null;
 export function getPedometerNative(): NativePedometer | null {
   if (cached) return cached;
   try {
-    const n = getFitnessGeolocationNative();
+    const n = getGeolocationProNative();
     if (n && typeof n === 'object') {
       cached = n as NativePedometer;
       return cached;

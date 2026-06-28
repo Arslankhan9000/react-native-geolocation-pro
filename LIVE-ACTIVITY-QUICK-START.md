@@ -4,22 +4,22 @@
 
 ### 1. Check Support
 ```typescript
-const supported = await FitnessGeolocation.isLiveActivitySupported();
+const supported = await GeolocationPro.isLiveActivitySupported();
 ```
 
 ### 2. Enable
 ```typescript
-await FitnessGeolocation.setLiveActivityEnabled(true);
+await GeolocationPro.setLiveActivityEnabled(true);
 ```
 
 ### 3. Start Workout
 ```typescript
-const session = await FitnessGeolocation.createSession({
+const session = await GeolocationPro.createSession({
   name: 'Morning Run',
   activityType: 'running',
 });
 
-const watchId = await FitnessGeolocation.startTimeBasedTracking({
+const watchId = await GeolocationPro.startTimeBasedTracking({
   intervalMs: 3000,
 });
 ```
@@ -60,24 +60,24 @@ const watchId = await FitnessGeolocation.startTimeBasedTracking({
 
 ### Complete Workout Flow
 ```typescript
-import FitnessGeolocation from 'react-native-fitness-geolocation';
+import GeolocationPro from 'react-native-geolocation-pro';
 
 // Setup (once on app init)
 const setupLiveActivity = async () => {
-  const supported = await FitnessGeolocation.isLiveActivitySupported();
+  const supported = await GeolocationPro.isLiveActivitySupported();
   if (supported) {
-    await FitnessGeolocation.setLiveActivityEnabled(true);
+    await GeolocationPro.setLiveActivityEnabled(true);
   }
 };
 
 // Start Workout
 const startWorkout = async () => {
-  const session = await FitnessGeolocation.createSession({
+  const session = await GeolocationPro.createSession({
     name: 'Morning Run',
     activityType: 'running', // 'running' | 'cycling' | 'walking'
   });
 
-  const watchId = await FitnessGeolocation.startTimeBasedTracking({
+  const watchId = await GeolocationPro.startTimeBasedTracking({
     intervalMs: 3000,
     adaptiveInterval: true,
   });
@@ -87,9 +87,9 @@ const startWorkout = async () => {
 
 // Stop Workout
 const stopWorkout = async (session, watchId) => {
-  await FitnessGeolocation.stopTimeBasedTracking(watchId);
+  await GeolocationPro.stopTimeBasedTracking(watchId);
   
-  await FitnessGeolocation.endSession(session.id, {
+  await GeolocationPro.endSession(session.id, {
     totalDistance: 5234.5,
     totalDuration: 1845000,
     calories: 423,
@@ -103,11 +103,11 @@ function SettingsScreen() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    FitnessGeolocation.isLiveActivityEnabled().then(setEnabled);
+    GeolocationPro.isLiveActivityEnabled().then(setEnabled);
   }, []);
 
   const toggle = async (value) => {
-    await FitnessGeolocation.setLiveActivityEnabled(value);
+    await GeolocationPro.setLiveActivityEnabled(value);
     setEnabled(value);
   };
 
@@ -162,7 +162,7 @@ if (parseInt(Platform.Version) < 16) {
 }
 
 // Check if enabled
-const enabled = await FitnessGeolocation.isLiveActivityEnabled();
+const enabled = await GeolocationPro.isLiveActivityEnabled();
 console.log('Enabled:', enabled);
 ```
 
@@ -181,7 +181,7 @@ console.log('Permission:', granted);
 
 ```typescript
 // Verify tracking is active
-const state = await FitnessGeolocation.getEngineState();
+const state = await GeolocationPro.getEngineState();
 console.log('Time-based active:', state.timeBasedActive);
 
 // Check session exists

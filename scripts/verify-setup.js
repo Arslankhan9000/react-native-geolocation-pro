@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Verify platform setup for react-native-fitness-geolocation
- * Run from app root: npx react-native-fitness-geolocation verify-setup
+ * Verify platform setup for react-native-geolocation-pro
+ * Run from app root: npx react-native-geolocation-pro verify-setup
  */
 
 const fs = require('fs');
@@ -74,7 +74,7 @@ if (fs.existsSync(manifestPath)) {
   issues.push('⚠️  AndroidManifest.xml not found — skip if iOS-only');
 }
 
-console.log('\nreact-native-fitness-geolocation — Setup Verification\n');
+console.log('\nreact-native-geolocation-pro — Setup Verification\n');
 ok.forEach(l => console.log(l));
 issues.forEach(l => console.log(l));
 

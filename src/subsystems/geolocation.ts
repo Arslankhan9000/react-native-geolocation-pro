@@ -1,6 +1,6 @@
 /**
  * Geolocation + GPS fitness tracking subsystem.
- * Import: `react-native-fitness-geolocation/geolocation`
+ * Import: `react-native-geolocation-pro/geolocation`
  *
  * Independent lifecycle: use Geolocation.watchPosition / stopObserving only.
  */

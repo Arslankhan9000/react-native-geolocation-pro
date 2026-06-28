@@ -3,7 +3,7 @@ const path = require('path');
 
 describe('Native storage schema', () => {
   it('iOS LocationDatabase defines vNext tables', () => {
-    const p = path.join(__dirname, '../ios/FitnessGeolocation/LocationDatabase.swift');
+    const p = path.join(__dirname, '../ios/GeolocationPro/LocationDatabase.swift');
     const s = fs.readFileSync(p, 'utf8');
     expect(s).toContain('CREATE TABLE IF NOT EXISTS diagnostics_timeline');
     expect(s).toContain('CREATE TABLE IF NOT EXISTS motion_events');
@@ -24,7 +24,7 @@ describe('Native storage schema', () => {
   it('Geofence scaling active-set logic exists', () => {
     const fs = require('fs');
     const path = require('path');
-    const ios = fs.readFileSync(path.join(__dirname, '../ios/FitnessGeolocation/LocationEngine.swift'), 'utf8');
+    const ios = fs.readFileSync(path.join(__dirname, '../ios/GeolocationPro/LocationEngine.swift'), 'utf8');
     const android = fs.readFileSync(path.join(__dirname, '../android/src/main/java/com/fitnessgeolocation/GeofenceManager.kt'), 'utf8');
     expect(ios).toContain('maxActiveCircularGeofences');
     expect(ios).toContain('refreshActiveCircularGeofences');

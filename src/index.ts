@@ -2,8 +2,8 @@
  * Full package barrel — backward compatible default import.
  *
  * Prefer subpath imports for smaller JS bundles:
- *   `react-native-fitness-geolocation/pedometer`
- *   `react-native-fitness-geolocation/geolocation`
+ *   `react-native-geolocation-pro/pedometer`
+ *   `react-native-geolocation-pro/geolocation`
  *   etc.
  */
 export * from './subsystems/core';

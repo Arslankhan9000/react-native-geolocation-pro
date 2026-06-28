@@ -15,11 +15,11 @@ import type {
   LocationSubscription,
 } from './types';
 import { PositionError } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
 export { GeolocationOptions, GeolocationResponse, GeolocationError, GeolocationConfiguration, PositionError };
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 const emitter = new NativeEventEmitter(Native);
 
@@ -134,7 +134,7 @@ async function drainNativeQueueToWatches(): Promise<number> {
               nativeId,
               message: e instanceof Error ? e.message : String(e),
             });
-            console.warn('[FitnessGeolocation] watch callback error:', e);
+            console.warn('[GeolocationPro] watch callback error:', e);
           }
         }
 
@@ -151,14 +151,14 @@ async function drainNativeQueueToWatches(): Promise<number> {
     reportJsDiagnostic('queue-drain-failed', {
       message: e instanceof Error ? e.message : String(e),
     });
-    console.warn('[FitnessGeolocation] queue drain failed:', e);
+    console.warn('[GeolocationPro] queue drain failed:', e);
   } finally {
     isDraining = false;
     reportJsDiagnostic('queue-drain-end', { replayed: totalReplayed });
   }
 
   if (__DEV__ && totalReplayed > 0) {
-    console.log(`[FitnessGeolocation] Delivered ${totalReplayed} queued background location(s)`);
+    console.log(`[GeolocationPro] Delivered ${totalReplayed} queued background location(s)`);
   }
 
   return totalReplayed;
@@ -199,7 +199,7 @@ function ensureBridgeListeners() {
                 nativeId: event.nativeId,
                 message: e instanceof Error ? e.message : String(e),
               });
-              console.warn('[FitnessGeolocation] watch callback error:', e);
+              console.warn('[GeolocationPro] watch callback error:', e);
             })
             .finally(() => {
               if (event.nativeId) inFlightNativeIds.delete(event.nativeId);
@@ -281,7 +281,7 @@ function notifyBackgroundError(error: GeolocationError): void {
     try {
       listener(error);
     } catch (e) {
-      console.warn('[FitnessGeolocation] onLocation error callback failed:', e);
+      console.warn('[GeolocationPro] onLocation error callback failed:', e);
     }
   }
 }

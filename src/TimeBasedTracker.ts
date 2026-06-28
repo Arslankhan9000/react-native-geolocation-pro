@@ -6,9 +6,9 @@ import type {
   MotionActivityType,
   LocationSubscription,
 } from './types';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 const emitter = new NativeEventEmitter(Native);
 
@@ -72,7 +72,7 @@ export class TimeBasedTracker {
    */
   async start(options: TimeBasedOptions = {}): Promise<void> {
     if (this.watchId != null) {
-      console.warn('[FitnessGeolocation] TimeBasedTracker already running');
+      console.warn('[GeolocationPro] TimeBasedTracker already running');
       return;
     }
 
@@ -130,7 +130,7 @@ export class TimeBasedTracker {
 
     // Log in DEV
     if (__DEV__) {
-      console.log(`[FitnessGeolocation] TimeBasedTracker started: interval=${this.intervalMs}ms, adaptive=${this.adaptiveInterval}`);
+      console.log(`[GeolocationPro] TimeBasedTracker started: interval=${this.intervalMs}ms, adaptive=${this.adaptiveInterval}`);
       Native.devLog?.('debug', 'TimeBasedTracker', 'started', {
         intervalMs: this.intervalMs,
         adaptiveInterval: this.adaptiveInterval,
@@ -151,7 +151,7 @@ export class TimeBasedTracker {
     this._lastLocation = null;
 
     if (__DEV__) {
-      console.log('[FitnessGeolocation] TimeBasedTracker stopped');
+      console.log('[GeolocationPro] TimeBasedTracker stopped');
       Native.devLog?.('debug', 'TimeBasedTracker', 'stopped', {});
     }
   }

@@ -1,6 +1,6 @@
 /**
  * Passive pedometer subsystem — no GPS, own lifecycle.
- * Import: `react-native-fitness-geolocation/pedometer`
+ * Import: `react-native-geolocation-pro/pedometer`
  */
 export {
   Pedometer,

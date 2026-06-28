@@ -19,7 +19,7 @@
 
 ```bash
 # Install package
-cd packages/react-native-fitness-geolocation
+cd packages/react-native-geolocation-pro
 yarn install
 
 # Link native modules
@@ -66,7 +66,7 @@ Copy permissions and components from:
 ### 2. Request Battery Optimization Exemption
 
 ```typescript
-import { BatteryOptimizationManager } from 'react-native-fitness-geolocation';
+import { BatteryOptimizationManager } from 'react-native-geolocation-pro';
 
 // Check if already exempted
 const isExempt = await BatteryOptimizationManager.isIgnoringBatteryOptimizations();
@@ -92,7 +92,7 @@ if (!isExempt) {
 ### 3. Schedule WorkManager Watchdog
 
 ```typescript
-import { TrackingRestartWorker } from 'react-native-fitness-geolocation';
+import { TrackingRestartWorker } from 'react-native-geolocation-pro';
 
 // Start tracking
 const watchId = Geolocation.watchPosition(
@@ -155,7 +155,7 @@ In Xcode:
 ### 3. Use GeofenceManager
 
 ```typescript
-import { GeofenceManager } from 'react-native-fitness-geolocation';
+import { GeofenceManager } from 'react-native-geolocation-pro';
 
 // When app enters background during tracking
 AppState.addEventListener('change', (state) => {
@@ -174,7 +174,7 @@ AppState.addEventListener('change', (state) => {
 ## 🚀 Basic Usage with Kalman Filter
 
 ```typescript
-import Geolocation from 'react-native-fitness-geolocation';
+import Geolocation from 'react-native-geolocation-pro';
 
 // Enable Kalman filter for smooth GPS
 const watchId = Geolocation.watchPosition(
@@ -253,7 +253,7 @@ adb logcat | grep "TrackingRestart"
 ## 📊 Monitor Diagnostics
 
 ```typescript
-import { LocationEngine } from 'react-native-fitness-geolocation';
+import { LocationEngine } from 'react-native-geolocation-pro';
 
 // Get engine state
 const state = await LocationEngine.getEngineState();

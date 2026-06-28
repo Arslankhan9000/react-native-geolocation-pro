@@ -1,7 +1,7 @@
 import { Platform } from 'react-native';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 /**
  * Live Activity bridge — controls the Lock Screen / Dynamic Island workout widget.

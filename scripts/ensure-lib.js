@@ -17,6 +17,6 @@ try {
   execSync('bob build', { stdio: 'inherit', cwd: path.join(__dirname, '..') });
 } catch {
   console.warn(
-    '[react-native-fitness-geolocation] lib/ not built — Metro will use src/ via react-native field.',
+    '[react-native-geolocation-pro] lib/ not built — Metro will use src/ via react-native field.',
   );
 }

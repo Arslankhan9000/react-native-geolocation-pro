@@ -74,8 +74,8 @@ async function readSnapshot(): Promise<PedometerStepEvent> {
 /**
  * Passive pedometer — independent lifecycle from GPS.
  *
- * Default install (`react-native-fitness-geolocation`) includes everything.
- * Subpath `react-native-fitness-geolocation/pedometer` tree-shakes JS only.
+ * Default install (`react-native-geolocation-pro`) includes everything.
+ * Subpath `react-native-geolocation-pro/pedometer` tree-shakes JS only.
  */
 export const Pedometer = {
   async isSupported(): Promise<PedometerSupportResult> {

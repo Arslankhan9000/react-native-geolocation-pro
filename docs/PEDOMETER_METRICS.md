@@ -30,7 +30,7 @@ steps + duration + profile (mass, height, sex)
 ## API
 
 ```ts
-import { Pedometer, PedometerMetrics } from 'react-native-fitness-geolocation/pedometer';
+import { Pedometer, PedometerMetrics } from 'react-native-geolocation-pro/pedometer';
 
 const snap = await Pedometer.getSnapshot();
 

@@ -8,17 +8,13 @@ final class BackgroundActivitySession {
   private var session: AnyObject?
 
   func start() {
-    if #available(iOS 17.0, *) {
-      let s = CLBackgroundActivitySession()
-      session = s
-    }
+    // Intentionally empty. We rely on traditional background location
+    // (allowsBackgroundLocationUpdates = true + showsBackgroundLocationIndicator = true)
+    // so the Blue Indicator Pill stays visible while Live Activities run.
   }
 
   func stop() {
-    if #available(iOS 17.0, *) {
-      (session as? CLBackgroundActivitySession)?.invalidate()
-    }
-    session = nil
+    // Intentionally empty.
   }
 
   var isActive: Bool { session != nil }

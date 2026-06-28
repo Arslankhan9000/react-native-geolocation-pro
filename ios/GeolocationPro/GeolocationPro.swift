@@ -1,8 +1,8 @@
 import Foundation
 import React
 
-@objc(FitnessGeolocation)
-class FitnessGeolocation: RCTEventEmitter, LocationEngineDelegate, MotionEngineDelegate, DebugMonitorDelegate, PedometerEngineDelegate {
+@objc(GeolocationPro)
+class GeolocationPro: RCTEventEmitter, LocationEngineDelegate, MotionEngineDelegate, DebugMonitorDelegate, PedometerEngineDelegate {
   private let engine = LocationEngine.shared
   private let motion = MotionEngine.shared
   private let pedometer = PedometerEngine.shared

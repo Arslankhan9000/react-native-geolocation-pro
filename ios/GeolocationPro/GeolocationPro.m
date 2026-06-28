@@ -1,7 +1,7 @@
 #import <React/RCTBridgeModule.h>
 #import <React/RCTEventEmitter.h>
 
-@interface RCT_EXTERN_MODULE(FitnessGeolocation, RCTEventEmitter)
+@interface RCT_EXTERN_MODULE(GeolocationPro, RCTEventEmitter)
 
 // MARK: - Geolocation
 

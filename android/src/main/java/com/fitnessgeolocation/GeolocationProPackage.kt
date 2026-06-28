@@ -10,22 +10,22 @@ import com.facebook.react.uimanager.ViewManager
 /**
  * Package entry for autolinking.
  *
- * - Classic bridge: provides `FitnessGeolocationModule`
+ * - Classic bridge: provides `GeolocationProModule`
  * - New Architecture: the JS side prefers TurboModule (codegen). Native side can
  *   evolve to a codegen-backed module without breaking autolinking.
  */
-class FitnessGeolocationPackage : TurboReactPackage() {
+class GeolocationProPackage : TurboReactPackage() {
 
   override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return if (name == FitnessGeolocationModule.NAME) FitnessGeolocationModule(reactContext) else null
+    return if (name == GeolocationProModule.NAME) GeolocationProModule(reactContext) else null
   }
 
   override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
     return ReactModuleInfoProvider {
       mapOf(
-        FitnessGeolocationModule.NAME to ReactModuleInfo(
-          FitnessGeolocationModule.NAME,
-          FitnessGeolocationModule.NAME,
+        GeolocationProModule.NAME to ReactModuleInfo(
+          GeolocationProModule.NAME,
+          GeolocationProModule.NAME,
           false, // canOverrideExistingModule
           false, // needsEagerInit
           true, // hasConstants

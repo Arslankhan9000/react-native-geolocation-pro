@@ -1,7 +1,7 @@
 import { Platform, Share } from 'react-native';
-import { getFitnessGeolocationNative } from './native/getNativeModule';
+import { getGeolocationProNative } from './native/getNativeModule';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export interface LogQuery {
   start?: number;
@@ -23,7 +23,7 @@ export const Logger = {
   async emailLog(email: string, query: LogQuery = {}): Promise<void> {
     const log = await Logger.getLog(query);
     if (Platform.OS === 'ios' || Platform.OS === 'android') {
-      await Share.share({ message: log, title: `FitnessGeolocation log → ${email}` });
+      await Share.share({ message: log, title: `GeolocationPro log → ${email}` });
     }
   },
   async uploadLog(url: string, query: LogQuery = {}): Promise<boolean> {

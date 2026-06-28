@@ -3,18 +3,18 @@ require "json"
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
 Pod::Spec.new do |s|
-  s.name         = "FitnessGeolocation"
+  s.name         = "GeolocationPro"
   s.version      = package["version"]
   s.summary      = package["description"]
-  s.homepage     = package["homepage"] || "https://github.com/Arslankhan9000/react-native-fitness-geolocation"
+  s.homepage     = package["homepage"] || "https://github.com/Arslankhan9000/react-native-geolocation-pro"
   s.license      = package["license"]
   s.authors      = { "Arslan Khan" => "https://github.com/Arslankhan9000" }
   s.platforms    = { :ios => "16.1" }
-  s.source       = { :git => "https://github.com/Arslankhan9000/react-native-fitness-geolocation.git", :tag => "#{s.version}" }
+  s.source       = { :git => "https://github.com/Arslankhan9000/react-native-geolocation-pro.git", :tag => "#{s.version}" }
 
-  s.source_files = "ios/FitnessGeolocation/**/*.{h,m,mm,cpp,swift}", "ios/Shared/**/*.swift"
+  s.source_files = "ios/GeolocationPro/**/*.{h,m,mm,cpp,swift}", "ios/Shared/**/*.swift"
   # Expose ObjC++ bridge header via module (framework-safe; no bridging header).
-  s.public_header_files = "ios/FitnessGeolocation/TrackEngineBridge.h"
+  s.public_header_files = "ios/GeolocationPro/TrackEngineBridge.h"
   s.swift_version = "5.9"
 
   # C++ standard — required by TrackEngine.h (uses C++17 features)

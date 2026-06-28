@@ -1,11 +1,11 @@
 import { Platform } from 'react-native';
 import { debugMonitor } from '../DebugMonitor';
-import { getFitnessGeolocationNative } from '../native/getNativeModule';
+import { getGeolocationProNative } from '../native/getNativeModule';
 import type { BackgroundGeolocationConfig, LoggerConfig } from '../types';
 import { LogLevel } from './LogLevel';
 import { resolveLoggerConfig } from './resolveLoggerConfig';
 
-const Native = getFitnessGeolocationNative();
+const Native = getGeolocationProNative();
 
 export { resolveLoggerConfig };
 
