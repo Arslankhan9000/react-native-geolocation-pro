@@ -9,6 +9,7 @@ final class BackgroundActivitySession {
 
   func start() {
     if #available(iOS 17.0, *) {
+      guard session == nil else { return }
       let s = CLBackgroundActivitySession()
       session = s
     }

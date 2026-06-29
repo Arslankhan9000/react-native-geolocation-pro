@@ -452,6 +452,7 @@ final class LocationEngine: NSObject {
   func stopObserving() {
     watchIds.removeAll()
     log("stop-observing")
+    database.clearAll()
     stopWatchEngine()
   }
 
@@ -807,7 +808,6 @@ final class LocationEngine: NSObject {
     removeStationaryGeofence()
     backgroundSession.stop()
     locationManager.stopUpdatingLocation()
-    locationManager.showsBackgroundLocationIndicator = false
     filter.reset()
     trackEngine.stopSession()
     clearWatchState()
