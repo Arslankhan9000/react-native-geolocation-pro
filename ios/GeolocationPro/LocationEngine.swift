@@ -782,7 +782,7 @@ final class LocationEngine: NSObject {
     applyModeSettings()
     backgroundSession.start()
     persistWatchState()
-    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? false
+    locationManager.showsBackgroundLocationIndicator = lastShowsBackgroundIndicator ?? true
     locationManager.startUpdatingLocation()
     os_log(.debug, log: oslog, "watch_start mode=%@ df=%.1f acc=%.1f always=%d",
            mode.rawValue, locationManager.distanceFilter, locationManager.desiredAccuracy, hasAlwaysAuthorization())
